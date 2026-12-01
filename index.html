@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e6bff"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Formulir Peserta Didik Baru (F4)</title>
 <style>
 :root{--p:#1e6bff;--p2:#0b4fd1;--g:#10b981;--ink:#12397c;--mut:#5b6b8c}
@@ -182,6 +184,29 @@ body:not(.adm) #form input,body:not(.adm) #form select{font-size:16px;padding:11
 .gg .chk{margin:6px 0}
 @media(max-width:420px){.gg{grid-template-columns:1fr}}
 @media(min-width:901px) and (max-height:1000px){.ft{display:none}}
+
+/* ===== TAMBAHAN: mode gelap, indikator simpan, maskot, peringatan ===== */
+html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#dk{position:absolute;top:10px;right:58px;z-index:8;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#ffffffd9;font-size:19px;cursor:pointer;box-shadow:0 3px 10px #0b4fd144}
+#sv{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;background:#16a34add;color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none}#sv.on{opacity:1}#sv.w{background:#f59e0bdd}
+#mas{position:absolute;right:16px;top:50%;margin-top:-18px;font-size:32px;line-height:1;z-index:2;animation:bob 2.2s ease-in-out infinite;cursor:pointer;user-select:none}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+.warn{margin:6px 2px 0;padding:7px 10px;border-radius:12px;background:#fff7e0;border:1.5px solid #f5c542;color:#7a5200;font-size:12.5px;line-height:1.35}.warn.ok{background:#e6f9ec;border-color:#7dd69a;color:#0b6a2b}
+.warn button{margin-top:5px;border:0;border-radius:99px;padding:5px 12px;font-weight:800;font-size:12px;background:#f59e0b;color:#fff;cursor:pointer;font-family:inherit}
+body.dk{--ink:#e6eeff;--mut:#9fb0d0;background:#0b1224}
+.dk #side{background:linear-gradient(180deg,#14213d,#0f1a33)}.dk #tabs{background:#14213d}.dk #tabs button{background:#1d2f55;color:#dbe7ff}.dk #tabs button.on{background:linear-gradient(180deg,#2a86ff,#0b4fd1)}
+.dk .card,.dk #form,.dk #nav,.dk .gc{background:#16233f;border-color:#27406e}.dk #form label,.dk .gt,.dk .rr b,.dk .nmid,.dk #form .chk label{color:#dbe7ff}
+.dk #form input,.dk #form select,.dk #form textarea{background:#0f1a33;color:#eaf1ff;border-color:#2c4777}.dk .rr{background:#1c2c4d}.dk .rr span,.dk .cnt{color:#9fb0d0}.dk .nbk:not(.nx){background:#1d2f55;color:#dbe7ff;box-shadow:none}
+.dk #form .chk,.dk #form .fi{background:#1c2c4d}.dk #bar{background:#16233fcc;color:#dbe7ff}.dk .gg .fd{color:#dbe7ff}
+@media(max-width:900px){#app{padding:8px 8px 96px}#gear,#dk{width:44px;height:44px}#form input,#form select,#form textarea{font-size:16px}.nbk{height:50px}}
+@media(prefers-reduced-motion:reduce){#mas{animation:none}}
+#mode{display:flex;gap:6px;margin:0 11px 8px;padding:4px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 2px #cfe2fa;flex:none}
+#mode button{flex:1;height:38px;border:0;border-radius:99px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;color:#12397c;background:transparent;transition:.2s}
+#mode button.on{color:#fff;background:linear-gradient(180deg,var(--acc),var(--acc2));box-shadow:0 3px 10px #0003}
+#mode button:last-child.on{background:linear-gradient(180deg,#ffb938,#f08a00)}
+.kos{margin:14px 0;padding:18px 16px;border-radius:20px;background:#fff8e1;border:2px dashed #f5a623;text-align:center;color:#12397c;line-height:1.45}
+.kos b{font-size:17px}.kos button{margin-top:12px;width:100%;height:50px;border:0;border-radius:99px;font-family:inherit;font-weight:800;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(180deg,#5fdc6a,#16a34a);box-shadow:0 4px 12px #0003}
+.dk #mode{background:#16233f;box-shadow:inset 0 0 0 2px #27406e}.dk #mode button:not(.on){color:#dbe7ff}.dk .kos{background:#2a2412;color:#ffe9a8}
 </style>
 </head>
 <body>
@@ -276,8 +301,8 @@ const GR={
  logo1:['logo','🏷️ Logo Sekolah',['wmLogo','wmOp']],
  sis1:['sis','🪪 Identitas',['nama','jk','nisn','nik','kk']],
  sis2:['sis','🎂 Kelahiran & Agama',['tempat','agama','tgl','akte']],
- sis3:['sis','🏠 Alamat Rumah',['alamat1','alamat2','desa','kec']],
- sis4:['sis','📍 Wilayah & Kontak',['kab','prov','pos','hp']],
+ sis3:['sis','🏠 Alamat Rumah',['alamat1','alamat2','prov','kab']],
+ sis4:['sis','📍 Kecamatan & Kontak',['kec','desa','pos','hp']],
  sis5:['sis','👨‍👩‍👧 Keluarga & Transportasi',['tinggal','moda','anak','kip']],
  ayah1:['ayah','👨 Data Ayah',['a_nama','a_nik','a_thn','a_pend','a_kerja','a_gaji']],
  ibu1:['ibu','👩 Data Ibu',['i_nama','i_nik','i_thn','i_pend','i_kerja','i_gaji']],
@@ -285,11 +310,10 @@ const GR={
  per1:['per','📏 Tubuh',['tb','bb','lk','saudara']],
  per2:['per','🚶 Ke Sekolah',['jarak','jarakKm','waktu']],
  per3:['per','⭐ Tentang Aku',['hobi','cita']],
- usia1:['usia','🎂 Cek Usia per 1 Juli',['tgl']],
  cek:['cek','✅ Periksa Lagi',[]]};
-TI.cek=IC.print;TI.logo=IC.img_s;TL.logo='Logo';BNT.logo='Logo Sekolah';BNS.logo='Logo tampil samar di tengah formulir';TI.usia=IC.people;TL.usia='Cek Usia';BNT.usia='Cek Usia Peserta Didik';BNS.usia='Usia dihitung per 1 Juli setiap tahun';TL.cek='Periksa';BNT.cek='Periksa Lagi';BNS.cek='Pastikan semua isian sudah benar';
-const TIPS={logo1:'Mode Guru: unggah logo sekolah. Logo tampil samar di tengah formulir; atur kesamarannya dengan penggeser.',usia1:'Pilih tanggal lahir, lalu lihat usia per 1 Juli untuk beberapa tahun ke depan.',set1:'Mode Guru: atur nama sekolah, tahun ajaran, dan jenjang di sini.',set2:'Mode Guru: atur tanggal daftar, NIS, formulir kosong, tampilan wali, dan PIN.',set3:'Mode Guru: ganti kop dan tulis catatan (1 baris = 1 poin).',
- sis1:'NIK dan No. KK ada 16 digit, lihat di Kartu Keluarga ya!',sis2:'Tanggal lahir dipilih dari tiga kotak: tanggal, bulan, tahun. Lihat di Akte Kelahiran.',sis3:'Tulis alamat rumah selengkapnya, sesuai Kartu Keluarga.',sis4:'Isi sesuai alamat yang ada di Kartu Keluarga (KK).',sis5:'Anak ke berapa bisa dilihat di KK. Isi nomor HP orang tua yang bisa dihubungi!',
+TI.cek=IC.print;TI.logo=IC.img_s;TL.logo='Logo';BNT.logo='Logo Sekolah';BNS.logo='Logo tampil samar di tengah formulir';TL.cek='Periksa';BNT.cek='Periksa Lagi';BNS.cek='Pastikan semua isian sudah benar';
+const TIPS={logo1:'Mode Guru: unggah logo sekolah. Logo tampil samar di tengah formulir; atur kesamarannya dengan penggeser.',set1:'Mode Guru: atur nama sekolah, tahun ajaran, dan jenjang di sini.',set2:'Mode Guru: atur tanggal daftar, NIS, formulir kosong, tampilan wali, dan PIN.',set3:'Mode Guru: ganti kop dan tulis catatan (1 baris = 1 poin).',
+ sis1:'NIK dan No. KK ada 16 digit, lihat di Kartu Keluarga ya!',sis2:'Tanggal lahir dipilih dari tiga kotak: tanggal, bulan, tahun. Lihat di Akte Kelahiran.',sis3:'Tulis alamat, lalu pilih Provinsi dan Kabupaten/Kota dari daftar.',sis4:'Pilih Kecamatan dari daftar; kode pos akan disarankan otomatis. Cek lagi di KK ya!',sis5:'Anak ke berapa bisa dilihat di KK. Isi nomor HP orang tua yang bisa dihubungi!',
  ayah1:'Isi data ayah kandung. NIK ada 16 digit, lihat di KTP ayah.',ibu1:'Isi data ibu kandung. NIK ada 16 digit, lihat di KTP ibu.',wali1:'Bagian ini boleh dilewati jika tinggal bersama ayah dan ibu.',
  per1:'Isi ukuran badan terbaru ya. Tinggi dalam cm, berat dalam kg.',per2:'Perkirakan jarak dan lama perjalanan dari rumah ke sekolah.',per3:'Ceritakan hobi dan cita-citamu!',cek:'Periksa sekali lagi. Kotak kuning masih kosong: ketuk untuk mengisinya.'};
 const GREET={TK:'Halo adik! 🧸',SD:'Hai teman! 🎒',SMP:'Halo! 📚',SMA:'Hai! 🎓','':'Halo! 👋'};
@@ -303,7 +327,7 @@ const firstOf=k=>stp().find(i=>GR[i][0]==k);
 const fl=id=>{const A=Object.values(SECT).flatMap(x=>x.f);return GR[id][2].map(k=>A.find(x=>x[0]==k))};
 const missing=()=>{const o=[];['sis','ayah','ibu','per'].forEach(s=>SECT[s].f.forEach(x=>{if(!String(d[x[0]]||'').trim())o.push(x)}));return o};
 function tabs(){
- const cur=GR[sid][0],T=(adm?['set','logo']:[]).concat(['sis','ayah','ibu','wali','per','usia','cek']);
+ const cur=GR[sid][0],T=(adm?['set','logo']:[]).concat(['sis','ayah','ibu','wali','per','cek']);
  document.getElementById('tabs').innerHTML=T.map(k=>`<button class="${k==cur?'on':''}" onclick="go(firstOf('${k}'))"><img src="${k=='set'&&k!=cur?IC.t_set_b:TI[k]}" alt=""><span class="bd" id="bd_${k}"></span>${TL[k]}</button>`).join('');
  document.getElementById('bni').src=cur=='set'?IC.bn_gear:TI[cur];
  document.getElementById('bnt').textContent=cur=='cek'?BNT.cek:GR[sid][1].replace(/^[^\p{L}\p{N}]+/u,'');document.getElementById('bns').textContent=(GR[sid][0]=='set'||GR[sid][0]=='logo'?'':GREET[d.jenjang||'']+' ')+(TIPS[sid]||BNS[cur]);badges();var tb=document.querySelector('#tabs .on');if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:'nearest',inline:'center'});
@@ -361,11 +385,11 @@ function editor(){
   if(t=='img')return `<label class="lb"><img src="${IC.img_s}" alt="">${l}</label><div class="fr"><div class="fi"><input type="file" id="f_${k}" accept="image/*"></div><img class="big" src="${IC.img_b}" alt=""></div>${d.logo?'<button onclick="d.logo=\'\';save();editor();render()" style="margin-top:6px;border:0;background:#fee2e2;color:#b91c1c;padding:6px 12px;border-radius:9px;cursor:pointer">Kembali ke kop bawaan</button>':''}`;
   if(t=='wm')return `<label class="lb"><img src="${IC.img_s}" alt="">${l}</label><div class="fr"><div class="fi"><input type="file" id="f_${k}" accept="image/*"></div><img class="big" src="${IC.img_b}" alt=""></div>${d.wmLogo?`<div style="margin-top:10px;text-align:center"><img src="${d.wmLogo}" style="max-height:90px;max-width:100%;opacity:.55"><br><button onclick="d.wmLogo='';save();editor();render()" style="margin-top:6px;border:0;background:#fee2e2;color:#b91c1c;padding:6px 12px;border-radius:9px;cursor:pointer">Hapus logo</button></div>`:'<div class="cnt">Belum ada logo. Format PNG/JPG, lebih bagus latar transparan.</div>'}`;
   if(t=='rng')return `<label>${l}: <b id="wmv">${d[k]||12}%</b></label><input id="f_${k}" type="range" min="3" max="35" value="${d[k]||12}">`;
-  return `<label>${l}</label><input id="f_${k}" type="text"${ph}${im} value="${esc(d[k])}">`};return F.map(x=>`<div class="fd${HALF.includes(x[0])?'':' fw'}">${fh(x)}</div>`).join('')})()+'</div>'+(GR[sid][0]=='usia'?'<div id="ubox"></div>':'');
- if(GR[sid][0]=='usia')uBox();
+  return `<label>${l}</label><input id="f_${k}" type="text"${ph}${im} value="${esc(d[k])}">`};return F.map(x=>`<div class="fd${HALF.includes(x[0])?'':' fw'}">${fh(x)}</div>`).join('')})()+'</div>'+(F.some(x=>x[0]=='cita')?'<div id="ubox"></div>':'');
+ if(F.some(x=>x[0]=='cita'))uBox();
  F.forEach(([k,l,t,o])=>{
   if(t=='date'){const ids=['y','m','d'].map(c=>document.getElementById(`f_${k}_${c}`));
-   ids.forEach(e=>e.onchange=()=>{const v=ids.map(e=>e.value);d[k]=v.every(Boolean)?v.join('-'):(v.some(Boolean)?(d[k]||''):'');save();render();if(GR[sid][0]=='usia')uBox()});return}
+   ids.forEach(e=>e.onchange=()=>{const v=ids.map(e=>e.value);d[k]=v.every(Boolean)?v.join('-'):(v.some(Boolean)?(d[k]||''):'');save();render()});return}
   const el=document.getElementById('f_'+k);
   if(t=='img'){el.onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{d.logo=r.result;save();editor();render();toast('Kop diganti')};r.readAsDataURL(fl)};return}
   if(t=='wm'){el.onchange=e=>{const f=e.target.files[0];if(!f)return;readLogo(f,u=>{d.wmLogo=u;save();editor();render();toast('Logo sekolah terpasang')})};return}
@@ -379,13 +403,12 @@ function wm(){return d.wmLogo?`<img class="wm" src="${d.wmLogo}" style="opacity:
 function ageAt(b,y){const p=b.split('-').map(Number);let Y=y-p[0],M=7-p[1],D=1-p[2];if(D<0){M--;D+=30}if(M<0){Y--;M+=12}return[Y,M,D]}
 function uBox(){
  const e=document.getElementById('ubox');if(!e)return;
- if(!d.tgl){e.innerHTML='<div class="rv">Pilih tanggal lahir dulu, lalu usia per 1 Juli akan muncul. 👆</div>';return}
- const y0=new Date().getFullYear(),ta=parseInt(d.tahun)||0,mn=parseInt(d.usiaMin)||0;
- let h=`<div class="gc"><div class="gt">Usia per 1 Juli</div><div class="rr" style="cursor:default"><span>Tanggal lahir</span><b>${esc(fmtD(d.tgl))}</b></div>`;
- for(let y=y0;y<=y0+6;y++){const [Y,M,D]=ageAt(d.tgl,y);
-  const tx=Y<0?'Belum lahir':`${Y} tahun ${M} bulan ${D} hari${mn?(Y>=mn?' ✓':' ✗'):''}`;
-  h+=`<div class="rr ${y==ta?'cur':''}" style="cursor:default"><span>1 Juli ${y}${y==ta?' (tahun ajaran ini)':''}</span><b>${tx}</b></div>`}
- e.innerHTML=h+`<div class="cnt">Usia per 1 Juli ${ta||y0} otomatis tercetak di bawah kolom Cita-cita pada formulir.</div>`+(mn?`<div class="cnt">✓ = memenuhi syarat usia minimal ${mn} tahun per 1 Juli.</div>`:'')+'</div>';
+ const y=parseInt(d.tahun)||new Date().getFullYear(),mn=parseInt(d.usiaMin)||0;
+ if(!d.tgl){e.innerHTML=`<div class="gc"><div class="gt">🎂 Usia per 1 Juli ${y}</div><div class="rv">Usia terisi otomatis dari Tanggal Lahir. Isi dulu Tanggal Lahir di langkah <b>Identitas → Kelahiran & Agama</b>.</div></div>`;return}
+ const [Y,M,D]=ageAt(d.tgl,y);
+ const tx=Y<0?'Belum lahir pada tanggal tersebut':`${Y} tahun ${M} bulan ${D} hari`;
+ const ok=mn&&Y>=0?(Y>=mn?`<div class="cnt">✓ Memenuhi syarat usia minimal ${mn} tahun per 1 Juli.</div>`:`<div class="cnt">✗ Belum memenuhi syarat usia minimal ${mn} tahun per 1 Juli.</div>`):'';
+ e.innerHTML=`<div class="gc"><div class="gt">🎂 Usia per 1 Juli ${y}</div><div class="rr cur" style="cursor:default"><span>Tanggal lahir ${esc(fmtD(d.tgl))}</span><b>${tx}</b></div><div class="cnt">Dihitung otomatis dari Tanggal Lahir dan tercetak di bawah kolom Cita-cita.</div>${ok}</div>`;
 }
 function theme(){const a=ACC[d.jenjang]||ACC.SD,r=document.documentElement.style;r.setProperty('--acc',a[0]);r.setProperty('--acc2',a[1])}
 function showWel(){document.getElementById('wel').classList.add('on')}
@@ -500,6 +523,81 @@ function resetAll(){if(confirm('Reset SEMUA data & pengaturan?')){d=Object.assig
 const zm=document.getElementById('zm');
 zm.oninput=()=>{document.getElementById('preview').style.zoom=zm.value/100;document.getElementById('zv').textContent=zm.value+'%'};
 zm.oninput();tabs();editor();render();theme();nav();if(!d.jenjang)showWel();
+</script>
+<script>
+/* ===== TAMBAHAN: validasi NIK/KK, wilayah, hint, mode gelap, simpan, PWA ===== */
+const PROV=['Aceh','Sumatera Utara','Sumatera Barat','Riau','Jambi','Sumatera Selatan','Bengkulu','Lampung','Kep. Bangka Belitung','Kepulauan Riau','DKI Jakarta','Jawa Barat','Jawa Tengah','DI Yogyakarta','Jawa Timur','Banten','Bali','Nusa Tenggara Barat','Nusa Tenggara Timur','Kalimantan Barat','Kalimantan Tengah','Kalimantan Selatan','Kalimantan Timur','Kalimantan Utara','Sulawesi Utara','Sulawesi Tengah','Sulawesi Selatan','Sulawesi Tenggara','Gorontalo','Sulawesi Barat','Maluku','Maluku Utara','Papua','Papua Barat','Papua Selatan','Papua Tengah','Papua Pegunungan','Papua Barat Daya'];
+const PCODE={11:'Aceh',12:'Sumatera Utara',13:'Sumatera Barat',14:'Riau',15:'Jambi',16:'Sumatera Selatan',17:'Bengkulu',18:'Lampung',19:'Kep. Bangka Belitung',21:'Kepulauan Riau',31:'DKI Jakarta',32:'Jawa Barat',33:'Jawa Tengah',34:'DI Yogyakarta',35:'Jawa Timur',36:'Banten',51:'Bali',52:'Nusa Tenggara Barat',53:'Nusa Tenggara Timur',61:'Kalimantan Barat',62:'Kalimantan Tengah',63:'Kalimantan Selatan',64:'Kalimantan Timur',65:'Kalimantan Utara',71:'Sulawesi Utara',72:'Sulawesi Tengah',73:'Sulawesi Selatan',74:'Sulawesi Tenggara',75:'Gorontalo',76:'Sulawesi Barat',81:'Maluku',82:'Maluku Utara',91:'Papua',92:'Papua Barat',93:'Papua Selatan',94:'Papua Tengah',95:'Papua Pegunungan',96:'Papua Barat Daya'};
+const kb=(a,b)=>a.map(x=>'Kab. '+x).concat(b.map(x=>'Kota '+x));
+const KAB={'Jawa Barat':kb('Bandung,Bandung Barat,Bekasi,Bogor,Ciamis,Cianjur,Cirebon,Garut,Indramayu,Karawang,Kuningan,Majalengka,Pangandaran,Purwakarta,Subang,Sukabumi,Sumedang,Tasikmalaya'.split(','),'Bandung,Banjar,Bekasi,Bogor,Cimahi,Cirebon,Depok,Sukabumi,Tasikmalaya'.split(',')),
+'DKI Jakarta':['Kota Jakarta Pusat','Kota Jakarta Utara','Kota Jakarta Barat','Kota Jakarta Selatan','Kota Jakarta Timur','Kab. Kepulauan Seribu'],
+'Banten':kb(['Lebak','Pandeglang','Serang','Tangerang'],['Cilegon','Serang','Tangerang','Tangerang Selatan'])};
+const KEC={'Kab. Bekasi':'Babelan,Bojongmangu,Cabangbungin,Cibarusah,Cibitung,Cikarang Barat,Cikarang Pusat,Cikarang Selatan,Cikarang Timur,Cikarang Utara,Karangbahagia,Kedungwaringin,Muara Gembong,Pebayuran,Serang Baru,Setu,Sukakarya,Sukatani,Sukawangi,Tambelang,Tambun Selatan,Tambun Utara,Tarumajaya'.split(','),
+'Kota Bekasi':'Bantargebang,Bekasi Barat,Bekasi Selatan,Bekasi Timur,Bekasi Utara,Jatiasih,Jatisampurna,Medan Satria,Mustika Jaya,Pondok Gede,Pondok Melati,Rawalumbu'.split(',')};
+const POS={'Tambun Utara':'17510','Tambun Selatan':'17510','Cibitung':'17520','Cikarang Pusat':'17530','Cikarang Utara':'17530','Cikarang Selatan':'17530','Cikarang Timur':'17530','Babelan':'17610','Tarumajaya':'17211','Setu':'17320','Sukatani':'17630','Pebayuran':'17710','Muara Gembong':'17730'};
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+function nikInfo(v,kind){if(!/^\d{16}$/.test(v||''))return null;let dd=+v.slice(6,8),mm=+v.slice(8,10),yy=+v.slice(10,12);const f=dd>40;if(f)dd-=40;const c=new Date().getFullYear()%100,y=kind=='s'?(yy<=c?2000+yy:1900+yy):(yy<=c-15?2000+yy:1900+yy),t=new Date(y,mm-1,dd),ok=t.getFullYear()==y&&t.getMonth()==mm-1&&t.getDate()==dd;return{f,y,ok,pv:PCODE[+v.slice(0,2)],iso:ok?y+'-'+p2(mm)+'-'+p2(dd):''}}
+function setF(k,v){d[k]=v;save();const e=$('f_'+k);if(e)e.value=v}
+function autoNik(k){const v=d[k]||'',kind=k=='nik'?'s':'p',i=nikInfo(v,kind);if(!i||!i.ok)return;
+ if(k=='nik'){let m=[];if(!d.jk){setF('jk',i.f?'Perempuan':'Laki-laki');m.push('jenis kelamin')}if(!d.tgl){d.tgl=i.iso;save();m.push('tanggal lahir')}if(m.length)toast('✨ Terisi dari NIK: '+m.join(' & ')+' (silakan cek)')}
+ else{const t={a_nik:'a_thn',i_nik:'i_thn',w_nik:'w_thn'}[k];if(t&&!d[t]){setF(t,String(i.y));toast('✨ Tahun lahir terisi dari NIK')}}}
+function useNikDate(){const i=nikInfo(d.nik,'s');if(i&&i.ok){d.tgl=i.iso;save();editor();render();toast('Tanggal lahir disamakan dengan NIK')}}
+function wmsg(id,html,ok){const e=$('w_'+id);if(!e)return;e.style.display=html?'block':'none';e.className='warn'+(ok?' ok':'');e.innerHTML=html||''}
+function smartWarn(){
+ const i=nikInfo(d.nik,'s');let m='',ok=0;
+ if(i){if(!i.ok)m='NIK ini memuat tanggal yang tidak valid. Coba cek lagi digitnya ya 🙂';
+  else{const a=[];if(d.tgl&&d.tgl!=i.iso)a.push('tanggal lahir di NIK <b>'+fmtD(i.iso)+'</b>, sedangkan yang diisi <b>'+fmtD(d.tgl)+'</b>');
+   if(d.jk&&d.jk!=(i.f?'Perempuan':'Laki-laki'))a.push('jenis kelamin di NIK <b>'+(i.f?'Perempuan':'Laki-laki')+'</b>');
+   if(a.length)m='Hmm, '+a.join(' dan ')+'. Boleh dicek lagi di KK/akte ya 🙂'+(d.tgl&&d.tgl!=i.iso?'<br><button onclick="useNikDate()">Pakai tanggal dari NIK</button>':'');
+   else{ok=1;m='✓ NIK cocok'+(i.pv?' · wilayah NIK: '+i.pv:'')}}}
+ wmsg('nik',m,ok);wmsg('tgl',i&&i.ok&&d.tgl&&d.tgl!=i.iso?'Tanggal lahir berbeda dengan NIK ('+fmtD(i.iso)+'). Cek lagi di akte ya 🙂 <br><button onclick="useNikDate()">Pakai tanggal dari NIK</button>':'');
+ let k='';if(/^\d{16}$/.test(d.kk||'')){if(d.kk==d.nik)k='No. KK sama dengan NIK. Mungkin tertukar? 🙂';else if(!PCODE[+d.kk.slice(0,2)])k='Dua digit awal No. KK tidak dikenal. Cek lagi ya 🙂'}wmsg('kk',k);
+ [['a_nik',0],['i_nik',1]].forEach(([id,f])=>{const x=nikInfo(d[id],'p');wmsg(id,x&&x.ok&&x.f!=!!f?'NIK ini menunjukkan '+(x.f?'perempuan':'laki-laki')+', mungkin tertukar dengan NIK '+(f?'ayah':'ibu')+'? 🙂':'')});
+ const km=parseFloat(String(d.jarakKm||'').replace(',','.'));if(!isNaN(km)){const j=km<1?'Kurang dari 1 KM':'Lebih dari 1 KM';if(d.jarak!=j){setF('jarak',j)}}
+ const tb=parseFloat(String(d.tb).replace(',','.')),bb=parseFloat(String(d.bb).replace(',','.')),h=$('h_bb');
+ if(h)h.innerHTML=tb>30&&bb>2?'IMT: <b>'+(bb/Math.pow(tb/100,2)).toFixed(1)+'</b> kg/m² (perkiraan; nilai anak dibandingkan dengan kurva WHO sesuai usia)':'IMT dihitung otomatis dari tinggi & berat badan';
+ const hs=$('h_saudara'),an=parseInt(d.anak);if(hs)hs.textContent=an>1?'Anak ke-'+an+' berarti minimal ada '+(an-1)+' saudara kandung (di luar dirinya) bila satu ayah-ibu.':'';
+}
+function wilList(k){return k=='prov'?PROV:k=='kab'?KAB[d.prov]:k=='kec'?KEC[d.kab]:null}
+function setW(k,v){const ch={prov:['kab','kec'],kab:['kec']}[k]||[];d[k]=v;ch.forEach(c=>{const L=wilList(c);if(d[c]&&!(L&&L.includes(d[c]))){d[c]=''}});
+ if(k=='kec'&&POS[v]&&(!d.pos||Object.values(POS).includes(d.pos))){d.pos=POS[v];toast('📮 Kode pos disarankan '+POS[v]+' (cek di KK)')}
+ save();const f=$('form'),y=f.scrollTop;editor();f.scrollTop=y;render()}
+function wilSwap(){['prov','kab','kec'].forEach(k=>{const el=$('f_'+k),L=wilList(k);if(!el||!L)return;const cur=d[k]||'',ok=!cur||L.includes(cur),s=document.createElement('select');
+ s.innerHTML='<option value="">— Pilih —</option>'+L.map(x=>`<option${x==cur?' selected':''}>${x}</option>`).join('')+'<option value="__x">✏️ Ketik sendiri…</option>';
+ el.parentNode.insertBefore(s,el);el.style.display=ok?'none':'block';if(!ok)s.value='__x';
+ s.onchange=()=>{if(s.value=='__x'){el.style.display='block';el.focus()}else setW(k,s.value)}});
+ const c=$('f_kab');if(c&&!KAB[d.prov]&&d.prov)c.placeholder='Ketik kabupaten/kota (daftar tersedia: Jabar, DKI, Banten)'}
+const _ed=editor;editor=function(){_ed();try{wilSwap();
+ const H={nik:'nik',kk:'kk',a_nik:'a_nik',i_nik:'i_nik',tgl:'f_tgl_d'};
+ for(const k in H){const e=$(k=='tgl'?'f_tgl_d':'f_'+k);if(e&&e.closest('.fd')){const w=document.createElement('div');w.id='w_'+k;w.className='warn';w.style.display='none';e.closest('.fd').appendChild(w)}}
+ [['f_bb','h_bb'],['f_saudara','h_saudara']].forEach(([f,h])=>{const e=$(f);if(e&&e.closest('.fd')){const x=document.createElement('div');x.id=h;x.className='cnt';e.closest('.fd').appendChild(x)}});
+ smartWarn()}catch(e){console.warn(e)}};
+const _cnt=cnt;cnt=function(k,o){_cnt(k,o);if(['nik','a_nik','i_nik','w_nik'].includes(k))autoNik(k);try{smartWarn()}catch(e){}};
+let svT;const _rd=render;render=function(){_rd();try{smartWarn()}catch(e){}const s=$('sv');s.textContent='Menyimpan…';s.className='on w';clearTimeout(svT);svT=setTimeout(()=>{s.textContent='Tersimpan ✓';s.className='on';svT=setTimeout(()=>s.className='',1400)},450)};
+const MS={TK:'🧸',SD:'🎒',SMP:'📚',SMA:'🎓','':'😊'},_tb=tabs;tabs=function(){_tb();const m=$('mas');if(m)m.textContent=MS[d.jenjang||''];};
+const _cf=confetti;confetti=function(){_cf();const m=$('mas');if(m){m.textContent='🥳';setTimeout(()=>m.textContent=MS[d.jenjang||''],3000)}};
+(function(){const sd=$('side'),b=document.createElement('div');b.id='sv';document.body.appendChild(b);
+ const bn=document.querySelector('.bn'),m=document.createElement('span');m.id='mas';m.onclick=()=>toast(GREET[d.jenjang||'']+' Semangat mengisi!');bn.appendChild(m);
+ const k=document.createElement('button');k.id='dk';k.title='Mode gelap/terang';sd.appendChild(k);
+ const ap=v=>{document.body.classList.toggle('dk',v);k.textContent=v?'☀️':'🌙';document.querySelector('meta[name=theme-color]').content=v?'#0b1224':'#1e6bff'};
+ let v;try{v=localStorage.getItem('spmbDark')}catch(e){}ap(v==null?matchMedia('(prefers-color-scheme:dark)').matches:v=='1');
+ k.onclick=()=>{const n=!document.body.classList.contains('dk');ap(n);try{localStorage.setItem('spmbDark',n?'1':'0')}catch(e){}};
+ tabs();editor();smartWarn();
+ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});})();
+</script>
+<script>
+/* ===== PILIHAN: isi dengan data / cetak formulir kosong ===== */
+(function(){
+ const blankView=()=>!!d.kosong&&!['set','logo'].includes(GR[sid][0]);
+ const m=document.createElement('div');m.id='mode';
+ m.innerHTML='<button id="m1" onclick="setMode(false)">✍️ Isi dengan data</button><button id="m2" onclick="setMode(true)">🖨️ Cetak formulir kosong</button>';
+ const card=document.querySelector('#side .card');card.parentNode.insertBefore(m,card);
+ window.setMode=function(b){d.kosong=!!b;save();paintMode();editor();nav();render();toast(b?'Mode cetak formulir KOSONG (data tidak ikut tercetak)':'Mode isi dengan data')};
+ function paintMode(){$('m1').classList.toggle('on',!d.kosong);$('m2').classList.toggle('on',!!d.kosong)}
+ const _e=editor;editor=function(){if(blankView()){$('form').innerHTML='<div class="kos"><div style="font-size:42px">🖨️</div><b>Mode cetak formulir kosong</b><br>Formulir dicetak tanpa isian data, cocok untuk dibagikan lalu diisi tulis tangan. Data yang pernah diisi tidak hilang dan tidak ikut tercetak.<button onclick="doPrint()">🖨️ Cetak Formulir Kosong</button><button onclick="openPrev()" style="background:linear-gradient(180deg,#ffb938,#f08a00);margin-top:8px">👁️ Lihat Pratinjau</button></div>';return}_e();paintMode()};
+ const _n=nav;nav=function(){_n();const bl=blankView(),x=$('nx');$('nb').disabled=bl||$('nb').disabled;if(bl){$('nx').textContent='🖨️ Cetak';x.onclick=doPrint;$('ns').textContent='Mode formulir kosong';$('nd').innerHTML=''}else x.onclick=()=>stepGo(1)};
+ const _g=window.go;paintMode();editor();nav();
+})();
 </script>
 </body>
 </html>
