@@ -207,6 +207,50 @@ body.dk{--ink:#e6eeff;--mut:#9fb0d0;background:#0b1224}
 .kos{margin:14px 0;padding:18px 16px;border-radius:20px;background:#fff8e1;border:2px dashed #f5a623;text-align:center;color:#12397c;line-height:1.45}
 .kos b{font-size:17px}.kos button{margin-top:12px;width:100%;height:50px;border:0;border-radius:99px;font-family:inherit;font-weight:800;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(180deg,#5fdc6a,#16a34a);box-shadow:0 4px 12px #0003}
 .dk #mode{background:#16233f;box-shadow:inset 0 0 0 2px #27406e}.dk #mode button:not(.on){color:#dbe7ff}.dk .kos{background:#2a2412;color:#ffe9a8}
+
+/* ===== TAMBAHAN: menu Identitas Sekolah (nama sekolah & tahun pelajaran) ===== */
+#sch{position:absolute;top:10px;right:106px;z-index:8;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#ffffffd9;font-size:19px;cursor:pointer;box-shadow:0 3px 10px #0b4fd144}
+#schm{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:#0b2a6bcc;backdrop-filter:blur(4px);padding:16px}#schm.on{display:flex}
+#schm .sb{background:#fff;border-radius:26px;padding:20px 20px 18px;max-width:440px;width:100%;box-shadow:0 20px 60px #0006;color:#12397c;max-height:94vh;overflow:auto}
+#schm h2{margin:0 0 4px;font-size:20px}#schm p{margin:0 0 12px;color:#5b6b8c;font-size:13px;line-height:1.4}
+#schm label{display:block;font-size:12.5px;font-weight:700;margin:12px 0 5px;color:#14397a}
+#schm input{width:100%;padding:10px 12px;border:1.5px solid #cfe0f7;border-radius:13px;font-size:15px;color:#17233f;background:#fff;font-family:inherit}
+#schm input:focus{outline:0;border-color:#1e7bff;box-shadow:0 0 0 4px #1e7bff22}
+#schm .yr{display:flex;align-items:center;gap:8px}#schm .yr input{text-align:center}#schm .yr b{font-size:20px}
+#schm .hint{font-size:11.5px;color:#6b7f9e;margin-top:4px}
+#schm .pv{margin-top:12px;padding:10px;border-radius:14px;background:#f1f6ff;border:1.5px dashed #9ec1f5;text-align:center;font-size:12.5px}
+#schm .pv strong{display:block;font-size:15px;color:#0b2a6b;margin-top:2px}
+#schm .ba{display:flex;gap:8px;margin-top:16px}
+#schm .ba button{flex:1;height:46px;border:0;border-radius:99px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+#schm .ba .ok{color:#fff;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+#schm .ba .no{color:#12397c;background:#e6effb}
+.dk #schm .sb{background:#16233f;color:#dbe7ff}.dk #schm label{color:#dbe7ff}.dk #schm input{background:#0f1a33;color:#eaf1ff;border-color:#2c4777}.dk #schm .pv{background:#1c2c4d;border-color:#2c4777}.dk #schm .pv strong{color:#eaf1ff}.dk #schm .ba .no{background:#1d2f55;color:#dbe7ff}
+@media(max-width:900px){#sch{width:44px;height:44px}}
+@media print{#sch,#schm{display:none!important}}
+
+/* ===== TAMBAHAN: menu Panduan ===== */
+#gd{position:absolute;top:10px;right:154px;z-index:8;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#ffffffd9;font-size:19px;cursor:pointer;box-shadow:0 3px 10px #0b4fd144}
+#gdm{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;background:#0b2a6bcc;backdrop-filter:blur(4px);padding:14px}#gdm.on{display:flex}
+#gdm .gb{background:#fff;border-radius:26px;max-width:520px;width:100%;max-height:94vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0006;color:#12397c;overflow:hidden}
+#gdm .gh{flex:none;padding:16px 18px 12px;background:linear-gradient(100deg,#0a49c4,#1f7bff 70%,#4aa0ff);color:#fff;position:relative}
+#gdm .gh h2{margin:0;font-size:20px}#gdm .gh p{margin:3px 0 0;font-size:12.5px;color:#d6e9ff;line-height:1.35;padding-right:34px}
+#gdm .gx{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff33;color:#fff;font-size:16px;cursor:pointer;font-weight:800}
+#gdm .gs{flex:1;overflow:auto;padding:10px 16px 6px}
+#gdm .gp{margin:14px 0 6px;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#5b6b8c}
+#gdm .st{display:flex;gap:11px;align-items:flex-start;padding:10px 11px;margin:7px 0;border-radius:16px;background:#f4f8ff;border:1.5px solid #dbe9fb}
+#gdm .nm{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+#gdm .tx{flex:1;min-width:0;font-size:13px;line-height:1.4}
+#gdm .tx b{display:block;font-size:14px;margin-bottom:1px}
+#gdm .tx span{color:#4a5d82}
+#gdm .go{flex:none;align-self:center;border:0;border-radius:99px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ffb938,#f08a00)}
+#gdm .tp{margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff8e1;border:1.5px solid #f5c542;font-size:12.5px;line-height:1.45;color:#6b4a00}
+#gdm .tp b{color:#7a5200}
+#gdm .gf{flex:none;padding:10px 16px 14px;border-top:2px solid #e3eefc}
+#gdm .gf button{width:100%;height:46px;border:0;border-radius:99px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.dk #gdm .gb{background:#16233f;color:#dbe7ff}.dk #gdm .st{background:#1c2c4d;border-color:#27406e}.dk #gdm .tx span{color:#9fb0d0}.dk #gdm .gp{color:#9fb0d0}.dk #gdm .gf{border-color:#27406e}.dk #gdm .tp{background:#2a2412;border-color:#8a6a1a;color:#ffe9a8}.dk #gdm .tp b{color:#ffd470}
+@media(max-width:900px){#gd{width:44px;height:44px}}
+@media(max-width:420px){#gdm .st{flex-wrap:wrap}#gdm .go{margin-left:41px}}
+@media print{#gd,#gdm{display:none!important}}
 </style>
 </head>
 <body>
@@ -597,6 +641,89 @@ const _cf=confetti;confetti=function(){_cf();const m=$('mas');if(m){m.textConten
  const _e=editor;editor=function(){if(blankView()){$('form').innerHTML='<div class="kos"><div style="font-size:42px">🖨️</div><b>Mode cetak formulir kosong</b><br>Formulir dicetak tanpa isian data, cocok untuk dibagikan lalu diisi tulis tangan. Data yang pernah diisi tidak hilang dan tidak ikut tercetak.<button onclick="doPrint()">🖨️ Cetak Formulir Kosong</button><button onclick="openPrev()" style="background:linear-gradient(180deg,#ffb938,#f08a00);margin-top:8px">👁️ Lihat Pratinjau</button></div>';return}_e();paintMode()};
  const _n=nav;nav=function(){_n();const bl=blankView(),x=$('nx');$('nb').disabled=bl||$('nb').disabled;if(bl){$('nx').textContent='🖨️ Cetak';x.onclick=doPrint;$('ns').textContent='Mode formulir kosong';$('nd').innerHTML=''}else x.onclick=()=>stepGo(1)};
  const _g=window.go;paintMode();editor();nav();
+})();
+</script>
+<script>
+/* ===== TAMBAHAN: menu Identitas Sekolah (nama sekolah & tahun pelajaran) ===== */
+(function(){
+  const sd=document.getElementById('side');
+  const b=document.createElement('button');b.id='sch';b.title='Ubah Nama Sekolah & Tahun Pelajaran (tanpa PIN)';b.textContent='🏫';sd.appendChild(b);
+  const m=document.createElement('div');m.id='schm';
+  m.innerHTML=`<div class="sb"><h2>🏫 Identitas Sekolah</h2>
+  <p>Ubah nama sekolah dan tahun pelajaran. Perubahan langsung tampil di kop formulir dan tersimpan otomatis.</p>
+  <label for="sc_nama">Nama Sekolah</label><input id="sc_nama" type="text" autocomplete="off" placeholder="cth: SDN Harapan Bangsa 01">
+  <label>Tahun Pelajaran</label>
+  <div class="yr"><input id="sc_y1" inputmode="numeric" maxlength="4" placeholder="2027"><b>/</b><input id="sc_y2" inputmode="numeric" maxlength="4" placeholder="2028"></div>
+  <div class="hint">Tahun kedua otomatis terisi (tahun pertama + 1), tetap bisa diubah manual.</div>
+  <div class="pv">Tampilan di kop:<strong id="sc_pv"></strong></div>
+  <div class="ba"><button class="no" id="sc_x">Batal</button><button class="ok" id="sc_ok">💾 Simpan</button></div></div>`;
+  document.body.appendChild(m);
+  const $=i=>document.getElementById(i);
+  const split=t=>{const x=String(t||'').trim().match(/^(\d{4})\s*[\/\-]\s*(\d{4})$/);return x?[x[1],x[2]]:[String(t||'').replace(/\D/g,'').slice(0,4),'']};
+  const cur=()=>{const y1=$('sc_y1').value.replace(/\D/g,'').slice(0,4),y2=$('sc_y2').value.replace(/\D/g,'').slice(0,4);return{n:$('sc_nama').value.replace(/\s+/g,' ').trim(),t:y1&&y2?y1+'/'+y2:y1}};
+  const pv=()=>{const c=cur();$('sc_pv').textContent=(c.n||'(nama sekolah)').toUpperCase()+' · '+(c.t||'(tahun)')};
+  function open(){
+    $('sc_nama').value=d.sekolah||'';const y=split(d.tahun);$('sc_y1').value=y[0];$('sc_y2').value=y[1];pv();m.classList.add('on');setTimeout(()=>$('sc_nama').focus(),50)}
+  const close=()=>m.classList.remove('on');
+  b.onclick=open;$('sc_x').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+  $('sc_nama').oninput=pv;
+  $('sc_y1').oninput=()=>{const v=$('sc_y1').value.replace(/\D/g,'').slice(0,4);$('sc_y1').value=v;if(v.length==4)$('sc_y2').value=String(+v+1);pv()};
+  $('sc_y2').oninput=()=>{$('sc_y2').value=$('sc_y2').value.replace(/\D/g,'').slice(0,4);pv()};
+  $('sc_ok').onclick=()=>{
+    const c=cur();
+    if(!c.n){toast('Nama sekolah belum diisi');$('sc_nama').focus();return}
+    if(!/^\d{4}$/.test($('sc_y1').value)||!/^\d{4}$/.test($('sc_y2').value)){toast('Tahun pelajaran harus 4 digit, cth 2027 / 2028');return}
+    if(+$('sc_y2').value!==+$('sc_y1').value+1&&!confirm('Tahun kedua biasanya tahun pertama + 1. Tetap simpan '+c.t+'?'))return;
+    d.sekolah=c.n;d.tahun=c.t;save();close();
+    try{editor()}catch(e){}try{render()}catch(e){}try{tabs()}catch(e){}
+    toast('Identitas sekolah diperbarui ✔')};
+  document.addEventListener('keydown',e=>{if(!m.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='Enter'&&e.target.tagName=='INPUT')$('sc_ok').click()});
+})();
+</script>
+<script>
+/* ===== TAMBAHAN: menu Panduan singkat pengisian ===== */
+(function(){
+  const sd=document.getElementById('side');
+  const b=document.createElement('button');b.id='gd';b.title='Panduan Pengisian';b.textContent='❓';sd.appendChild(b);
+  const m=document.createElement('div');m.id='gdm';
+  const S=[
+   ['A','Siapkan data sekolah',[
+    ['Ubah nama sekolah & tahun pelajaran','Ketuk tombol 🏫 di pojok kanan atas. Isi nama sekolah dan tahun pelajaran (cth 2027 / 2028), lalu ketuk Simpan. Kop formulir langsung berubah.','sch','Buka 🏫'],
+    ['Pilih jenjang sekolah','Jenjang (TK/SD/SMP/SMA) mengatur warna dan sapaan. Muncul saat pertama dibuka, atau diubah lewat ⚙️ Mode Guru.',null],
+    ['Opsional: pengaturan lain (Mode Guru)','Ketuk ⚙️ lalu masukkan PIN (bawaan 1234). Di sana bisa mengatur tanggal pendaftaran, NIS, logo sekolah, kota & tanggal tanda tangan, serta catatan untuk wali murid. Disarankan mengganti PIN.',null]
+   ]],
+   ['B','Isi data peserta didik',[
+    ['Peserta Didik','Isi nama, jenis kelamin, NISN, NIK, No. KK, tempat dan tanggal lahir, agama, alamat, dan kontak. NIK dan KK harus 16 digit. Jenis kelamin dan tanggal lahir bisa terisi otomatis dari NIK, silakan dicek lagi.','sis','Buka'],
+    ['Ayah','Isi nama, NIK (16 digit), tahun lahir, pendidikan, pekerjaan, dan penghasilan ayah kandung.','ayah','Buka'],
+    ['Ibu','Isi data ibu kandung dengan cara yang sama seperti ayah.','ibu','Buka'],
+    ['Wali (boleh dilewati)','Isi hanya jika peserta didik tinggal bersama wali. Jika tinggal dengan ayah dan ibu, lewati saja.','wali','Buka'],
+    ['Periodik','Isi tinggi badan (cm), berat badan (kg), lingkar kepala, jarak dan waktu ke sekolah, jumlah saudara, hobi, dan cita-cita. Usia per 1 Juli terhitung otomatis dari tanggal lahir.','per','Buka']
+   ]],
+   ['C','Periksa lalu cetak',[
+    ['Periksa Lagi','Di tab Periksa, kotak kuning berarti masih kosong. Ketuk kotak itu untuk langsung mengisinya. Pastikan bar kelengkapan data sudah 100%.','cek','Buka'],
+    ['Lihat pratinjau','Di komputer, pratinjau formulir tampil di sisi kanan. Di HP, ketuk tombol Lihat Pratinjau.',null],
+    ['Cetak','Ketuk tombol hijau <b>Cetak / Simpan PDF (F4)</b>. Pilih kertas F4/Folio 215×330 mm, margin None, dan centang Background graphics supaya hasilnya rapi.',null]
+   ]]
+  ];
+  let h='';let n=0;
+  S.forEach(([k,t,L])=>{h+=`<div class="gp">Tahap ${k} · ${t}</div>`;
+   L.forEach(([a,c,g,bt])=>{n++;h+=`<div class="st"><div class="nm">${n}</div><div class="tx"><b>${a}</b><span>${c}</span></div>${g?`<button class="go" data-g="${g}">${bt}</button>`:''}</div>`})});
+  m.innerHTML=`<div class="gb"><div class="gh"><h2>❓ Panduan Pengisian</h2><p>Ikuti urutan langkah berikut, dari mengubah data sekolah sampai formulir siap dicetak.</p><button class="gx" id="gd_x" title="Tutup">✕</button></div>
+  <div class="gs">${h}
+   <div class="gp">Tips penting</div>
+   <div class="tp">💾 Isian tersimpan otomatis di browser. Di Mode Guru (⚙️) ada tombol <b>Simpan Data</b> untuk membuat cadangan file dan <b>Buka Data</b> untuk memuatnya kembali.<br>🖨️ Ingin formulir kosong untuk diisi tulis tangan? Pilih <b>Cetak formulir kosong</b> di atas kartu isian.<br>🌙 Tombol bulan mengganti tampilan gelap/terang.<br>🧹 Di Mode Guru, <b>Kosongkan Isian</b> menghapus data peserta saja. Nama sekolah tetap, sehingga cocok untuk peserta berikutnya.</div>
+  </div>
+  <div class="gf"><button id="gd_ok">Mengerti, mulai mengisi</button></div></div>`;
+  document.body.appendChild(m);
+  const close=()=>m.classList.remove('on');
+  b.onclick=()=>{m.classList.add('on');m.querySelector('.gs').scrollTop=0};
+  document.getElementById('gd_x').onclick=close;document.getElementById('gd_ok').onclick=close;
+  m.onclick=e=>{if(e.target===m)close()};
+  m.querySelectorAll('.go').forEach(x=>x.onclick=()=>{
+    const g=x.dataset.g;close();
+    if(g=='sch'){document.getElementById('sch').click();return}
+    try{go(firstOf(g))}catch(e){}});
+  document.addEventListener('keydown',e=>{if(e.key=='Escape'&&m.classList.contains('on'))close()});
 })();
 </script>
 </body>
